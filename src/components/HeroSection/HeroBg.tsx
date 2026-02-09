@@ -1,12 +1,10 @@
-import { motion, type Variants } from "framer-motion";
-
 import img1 from "@/assets/img/Chocolate1.png";
 import img2 from "@/assets/img/Alpro.png";
 import img3 from "@/assets/img/Cadbury.png";
 import img4 from "@/assets/img/Alprp1.png";
 
 interface HeroBgProps {
-  animation: Variants;
+  Animation: string;
 }
 
 const floatingImages = [
@@ -19,23 +17,17 @@ const floatingImages = [
   { src: img3, style: "left-[73%] bottom-55 h-18 rotate-15 blur-[1px] z-[-1]" },
 ];
 
-export default function HeroBg({ animation }: HeroBgProps) {
+export default function HeroBg({ Animation }: HeroBgProps) {
   return (
     <>
       {floatingImages.map((item, index) => (
-        <motion.div
-          key={index}
-          variants={animation}
-          initial="initial"
-          animate="animate"
-          className={`absolute ${item.style}`}
-        >
+        <div key={index} className={`absolute ${item.style} ${Animation}`}>
           <img
             src={item.src}
             className="w-full h-full object-contain"
             alt={`floating-img-${index}`}
           />
-        </motion.div>
+        </div>
       ))}
     </>
   );

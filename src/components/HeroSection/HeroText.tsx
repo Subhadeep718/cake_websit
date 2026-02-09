@@ -1,42 +1,80 @@
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+
+interface HeroTextProps {
+  mainText: string;
+  subText: string;
+}
 
 export default function HeroText() {
-  const word = "COOKIE";
+  const container = useRef<HTMLDivElement>(null);
+  const subText = "Cupcake";
 
-  const letterVariants = {
-    hidden: { opacity: 0 },
-    visible: (i: number) => ({
-      opacity: 1,
-      transition: { delay: i * 0.4 },
-    }),
-  };
+  useGSAP(
+    () => {
+      const tl = gsap.timeline();
+      const split = new SplitText(".letter", {
+        type: "chars",
+        smartWrap: true,
+      });
+
+      tl.fromTo(
+        ".bg-text",
+        {
+          opacity: 0,
+          y: -20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power2.out",
+        },
+      );
+      gsap.from(split.lines, {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power4.out",
+      });
+      tl.from(
+        split.chars,
+        {
+          opacity: 0,
+          y: 20,
+          scale: 0.5,
+          filter: "blur(10px)",
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "back.out(2)",
+        },
+        "-=0.6",
+      );
+    },
+    { scope: container },
+  );
 
   return (
-    <div className="text-center">
-      <h1 className="relative text-8xl font-black tracking-tighter text-white/10 uppercase">
-        {word.split("").map((char, i) => (
-          <motion.span
-            key={i}
-            custom={i}
-            variants={letterVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {char}
-          </motion.span>
-        ))}
+    <div ref={container} className="text-center">
+      <div className="relative inline-block">
+        <h1 className="bg-text text-8xl font-black tracking-tighter text-white/10 uppercase leading-none select-none">
+          COOKIE
+        </h1>
 
-        {/* Floating Cupcake Text */}
-        <motion.span
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
-          className="absolute mt-6 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/4 font-[Handsome] text-5xl text-white normal-case tracking-normal drop-shadow-lg"
-        >
-          Cupcake
-        </motion.span>
-      </h1>
+        <div className="absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/4 w-full flex justify-center">
+          <span
+            className="letter inline-block font-[Lie-to-me] text-5xl text-white normal-case drop-shadow-2xl"
+            style={{
+              display: "inline-block",
+            }}
+          >
+            {subText}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
