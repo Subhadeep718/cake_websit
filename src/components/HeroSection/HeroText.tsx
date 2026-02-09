@@ -29,14 +29,14 @@ export default function HeroText() {
         {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 3,
           ease: "power2.out",
         },
       );
       gsap.from(split.lines, {
         y: 100,
         opacity: 0,
-        duration: 1,
+        duration: 4,
         stagger: 0.1,
         ease: "power4.out",
       });
@@ -47,8 +47,9 @@ export default function HeroText() {
           y: 20,
           scale: 0.5,
           filter: "blur(10px)",
-          duration: 0.6,
+          duration: 0.8,
           stagger: 0.08,
+          delay: 0.1,
           ease: "back.out(2)",
         },
         "-=0.6",

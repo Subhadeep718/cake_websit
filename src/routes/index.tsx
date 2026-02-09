@@ -13,6 +13,14 @@ export const Route = createFileRoute("/")({
 });
 
 function App() {
+  return (
+    <>
+      <FastHeroSection />
+    </>
+  );
+}
+
+function FastHeroSection() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -37,7 +45,18 @@ function App() {
       className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden"
       style={{ perspective: "1000px" }}
     >
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-125 w-125 rounded-full bg-orange-500/20 blur-[120px] before:absolute before:inset-0 before:bg-orange-600/10 before:blur-[180px]" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-[76.9231%] -translate-y-1/2 
+                h-80 w-80 rounded-full 
+                bg-orange-500/40 blur-[100px]
+                
+                after:content-[''] after:absolute after:inset-0 
+                after:bg-emerald-500/40 after:blur-[100px] 
+                after:translate-x-1/2 after:translate-y-1/4
+                
+                before:content-[''] before:absolute before:inset-[-50%] 
+                before:bg-orange-600/10 before:blur-[150px]"
+      ></div>
 
       <div className="relative z-10 flex flex-col items-center gap-8">
         <HeroText />
