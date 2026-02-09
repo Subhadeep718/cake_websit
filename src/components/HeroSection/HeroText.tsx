@@ -4,13 +4,15 @@ import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 
 interface HeroTextProps {
-  mainText: string;
-  subText: string;
+  mainText?: string;
+  subText?: string;
 }
 
-export default function HeroText() {
+export default function HeroText({
+  // mainText,
+  subText = "Cupcake",
+}: HeroTextProps) {
   const container = useRef<HTMLDivElement>(null);
-  const subText = "Cupcake";
 
   useGSAP(
     () => {
