@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root{
+  --orange : #fb8b24;
+  --white : #ffffff;
+  --gray : #696261;
+  --coffee : #463e3d;
+  --Saffron : #f3c331;
+}
+
+@font-face {
+  font-family: Lie-to-me;
+  src: url(./assets/font/Lie\ to\ Me\ -\ TTF.ttf);
+}
+@font-face {
+  font-family: Roundo;
+  src: url(./assets/font/Roundo-Regular.ttf);
+}
+
+
+
+body {
+  margin: 0;
+  font-family: Roundo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
