@@ -156,19 +156,19 @@ export default function HeroBg() {
         loop();
       }
 
-      const move = (e: MouseEvent) => {
-        const mx = (e.clientX / window.innerWidth - 0.5) * 40;
-        const my = (e.clientY / window.innerHeight - 0.5) * 40;
+      // const move = (e: MouseEvent) => {
+      //   const mx = (e.clientX / window.innerWidth - 0.5) * 40;
+      //   const my = (e.clientY / window.innerHeight - 0.5) * 40;
 
-        wrappers.forEach((item, i) => {
-          gsap.to(item, {
-            x: mx * floatingImages[i].depth,
-            y: my * floatingImages[i].depth,
-            duration: 0.8,
-            ease: "power3.out",
-          });
-        });
-      };
+      //   wrappers.forEach((item, i) => {
+      //     gsap.to(item, {
+      //       x: mx * floatingImages[i].depth,
+      //       y: my * floatingImages[i].depth,
+      //       duration: 0.8,
+      //       ease: "power3.out",
+      //     });
+      //   });
+      // };
     },
     { scope: container },
   );
