@@ -79,17 +79,18 @@ export default function HeroBg() {
     () => {
       const items = gsap.utils.toArray<HTMLElement>(".hero-item");
 
+      // ── Entry: items fly in from random positions ──────────────────────
       const tl = gsap.timeline();
 
       tl.fromTo(
         items,
         {
-          x: () => gsap.utils.random(-700, 700),
-          y: () => gsap.utils.random(-450, 450),
+          x: () => gsap.utils.random(-600, 600),
+          y: () => gsap.utils.random(-400, 400),
           scale: 0,
           opacity: 0,
-          rotation: () => gsap.utils.random(-360, 360),
-          filter: "blur(20px)",
+          rotation: () => gsap.utils.random(-270, 270),
+          filter: "blur(16px)",
         },
         {
           x: 0,
@@ -98,75 +99,77 @@ export default function HeroBg() {
           opacity: 1,
           rotation: 0,
           filter: "blur(0px)",
-          duration: 1.8,
+          duration: 1.6,
           ease: "expo.out",
           stagger: {
-            each: 0.08,
+            each: 0.07,
             from: "random",
           },
         },
       );
 
+      // Subtle overshoot pop to signal "landed"
       tl.to(items, {
-        scale: 1.08,
-        duration: 0.15,
-        stagger: 0.03,
-      });
-
-      tl.to(items, {
+        scale: 1.06,
+        duration: 0.12,
+        ease: "power2.out",
+        stagger: { each: 0.025, from: "random" },
+      }).to(items, {
         scale: 1,
-        duration: 0.25,
-        ease: "back.out(3)",
+        duration: 0.4,
+        ease: "elastic.out(1, 0.5)",
+        stagger: { each: 0.025, from: "random" },
       });
 
+      // ── Idle float: each item drifts independently ─────────────────────
       tl.add(() => {
         items.forEach((item) => {
+          // Vertical drift
           gsap.to(item, {
-            x: gsap.utils.random(-8, 8),
-            y: gsap.utils.random(-20, -8),
-            rotation: gsap.utils.random(-5, 5),
+            y: gsap.utils.random(-14, -6),
+            x: gsap.utils.random(-6, 6),
+            duration: gsap.utils.random(3.5, 5.5),
             repeat: -1,
             yoyo: true,
-            duration: gsap.utils.random(3, 5),
             ease: "sine.inOut",
+            delay: gsap.utils.random(0, 1.5),
           });
-
+          // Slow rotation sway
           gsap.to(item, {
-            rotation: "+=8",
+            rotation: `+=${gsap.utils.random(6, 12)}`,
+            duration: gsap.utils.random(5, 8),
             repeat: -1,
             yoyo: true,
-            duration: gsap.utils.random(5, 8),
-            ease: "none",
+            ease: "sine.inOut",
+            delay: gsap.utils.random(0, 2),
           });
         });
       });
 
-      const move = (e: MouseEvent) => {
-        const mx = (e.clientX / window.innerWidth - 0.5) * 40;
-        const my = (e.clientY / window.innerHeight - 0.5) * 40;
+      // ── Parallax on mouse move ─────────────────────────────────────────
+      const onMouseMove = (e: MouseEvent) => {
+        const mx = (e.clientX / window.innerWidth - 0.5) * 36;
+        const my = (e.clientY / window.innerHeight - 0.5) * 36;
 
         items.forEach((item, i) => {
           gsap.to(item, {
             x: mx * floatingImages[i].depth,
             y: my * floatingImages[i].depth,
-            duration: 1,
-            ease: "power3.out",
+            duration: 1.2,
+            ease: "power2.out",
             overwrite: "auto",
           });
         });
       };
 
-      window.addEventListener("mousemove", move);
-
-      return () => {
-        window.removeEventListener("mousemove", move);
-      };
+      window.addEventListener("mousemove", onMouseMove);
+      return () => window.removeEventListener("mousemove", onMouseMove);
     },
     { scope: container },
   );
 
   return (
-    <div ref={container} className="absolute inset-0 pointer-events-none ">
+    <div ref={container} className="absolute inset-0 pointer-events-none">
       {floatingImages.map((item) => (
         <div
           key={item.position}

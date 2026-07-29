@@ -4,58 +4,55 @@ import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 
 interface HeroTextProps {
-  mainText?: string;
   subText?: string;
 }
 
-export default function HeroText({
-  // mainText,
-  subText = "Cupcake",
-}: HeroTextProps) {
+export default function HeroText({ subText = "Cupcake" }: HeroTextProps) {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const tl = gsap.timeline();
+      gsap.registerPlugin(SplitText);
+
       const split = new SplitText(".letter", {
         type: "chars",
         smartWrap: true,
       });
 
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      // Background watermark word fades up
       tl.fromTo(
         ".bg-text",
-        {
-          opacity: 0,
-          y: -20,
-        },
+        { opacity: 0, y: 14, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.4 },
+      );
+
+      // Script letters stagger in with a crisp blur-lift
+      tl.fromTo(
+        split.chars,
+        { opacity: 0, y: 18, scale: 0.8, filter: "blur(6px)" },
         {
           opacity: 1,
           y: 0,
-          duration: 3,
-          ease: "power2.out",
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.7,
+          stagger: { amount: 0.45, ease: "power2.out" },
+          ease: "back.out(1.8)",
         },
+        "-=0.9",
       );
-      gsap.from(split.lines, {
-        y: 100,
-        opacity: 0,
+
+      // Subtle ambient shimmer — barely-there scale breathe on the bg word
+      gsap.to(".bg-text", {
+        scale: 1.015,
         duration: 4,
-        stagger: 0.1,
-        ease: "power4.out",
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 1.4,
       });
-      tl.from(
-        split.chars,
-        {
-          opacity: 0,
-          y: 20,
-          scale: 0.5,
-          filter: "blur(10px)",
-          duration: 0.8,
-          stagger: 0.08,
-          delay: 0.1,
-          ease: "back.out(2)",
-        },
-        "-=0.6",
-      );
     },
     { scope: container },
   );
@@ -70,9 +67,7 @@ export default function HeroText({
         <div className="absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/4 w-full flex justify-center">
           <span
             className="letter inline-block font-[Lie-to-me] text-5xl text-white normal-case drop-shadow-2xl"
-            style={{
-              display: "inline-block",
-            }}
+            style={{ display: "inline-block" }}
           >
             {subText}
           </span>
